@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Postcard",
+      "description": "Turn a short JSON file into print-ready postcards, front and back.",
+      "skills": ["postcard-md"]
+    }
+  ]
+}

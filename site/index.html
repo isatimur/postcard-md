@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard · Turn a short JSON file into print-ready postcards, front and back.</title>
+<meta name="description" content="Turn a short JSON file into print-ready postcards, front and back. An open-source agent skill and zero-dependency Node CLI. A6 and US 4×6, bleed, crop marks, 2-up and 4-up sheets, five themes.">
+<link rel="canonical" href="https://isatimur.github.io/postcard-md/">
+<meta name="theme-color" content="#e8eff6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Postcard">
+<meta property="og:description" content="Turn a short JSON file into print-ready postcards, front and back.">
+<meta property="og:url" content="https://isatimur.github.io/postcard-md/">
+<meta property="og:image" content="https://isatimur.github.io/postcard-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Postcard: Turn a short JSON file into print-ready postcards, front and back.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..800,0..100,0..1;1,9..144,500..800,0..100,0..1&amp;family=Figtree:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="air" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="postcard-md home">
+      <svg class="stampmark" viewBox="0 0 30 36" aria-hidden="true"><rect x="2" y="2" width="26" height="32" fill="#fff" stroke="#0d2038" stroke-width="2.4"/><circle cx="15" cy="15" r="6.5" fill="#e2382c"/><path d="M6 27h18" stroke="#1b4fb8" stroke-width="2.4"/></svg>
+      postcard-md
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#print">Print</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/postcard-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill</p>
+        <h1>Turn a short JSON file into print-ready <em>postcards</em>, front and back.</h1>
+        <p class="lede">Tell your coding agent who the card is for. It writes the file, checks it, and makes two pages: the front, then the back. Print them at home or send them to a printer.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/postcard-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/postcard-md render card.json</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="pc pc-a" href="examples/holiday-card-riso.html"><img src="shots/riso-front.jpg" width="1152" height="768" alt="A holiday card in the riso theme: blue headline Warm wishes, a pink and blue halftone sun, wavy blue lines"></a>
+        <a class="pc pc-b" href="examples/travel-greeting-letterpress.html"><img src="shots/letterpress-back.jpg" width="1120" height="796" alt="The back of a travel postcard: a message on the left, a stamp box and four address lines on the right"></a>
+        <a class="pc pc-c" href="examples/travel-greeting-letterpress.html"><img src="shots/letterpress-front.jpg" width="1120" height="794" alt="A vintage travel postcard in the letterpress theme: Greetings from Saltmarsh Bay over a mustard sun and navy hills"></a>
+        <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs><path id="pm" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+          <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text font-family="DM Mono, monospace" font-size="11" letter-spacing="2.4" fill="currentColor"><textPath href="#pm">POSTCARD-MD · FRONT AND BACK ·</textPath></text>
+          <path d="M-8 50h60M-8 60h60M-8 70h60" transform="translate(66 0)" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three steps, one small file.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Say what you need</h3>
+          <p>“A thank-you card for my candle shop.” The agent asks only for what is missing: the words, the place, the paper size.</p>
+        </li>
+        <li>
+          <h3>Pick a theme</h3>
+          <p>It shows your card in three themes side by side. You choose. Nothing is invented: it uses your words.</p>
+        </li>
+        <li>
+          <h3>Print it</h3>
+          <p>You get one file: page 1 is the front, page 2 is the back. Add bleed and crop marks, or put two or four on a sheet.</p>
+        </li>
+      </ol>
+      <pre class="json" aria-label="An example card file"><code>{
+  <b>"theme"</b>: <i>"letterpress"</i>,
+  <b>"front"</b>: { <b>"greeting"</b>: <i>"Greetings from"</i>, <b>"headline"</b>: <i>"Saltmarsh Bay"</i> },
+  <b>"back"</b>: {
+    <b>"message"</b>: <i>"Dear Ada, the tide goes out for a mile here..."</i>,
+    <b>"address"</b>: [<i>"Ms Ada Wren"</i>, <i>"14 Larkspur Lane"</i>]
+  }
+}</code></pre>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="eyebrow">Five themes</p>
+      <h2 id="themes-title">Each one is its own print.</h2>
+      <p class="section-lede">Every image here is real output from the engine, front and back. Open one to see the page itself.</p>
+      <div class="themes">
+        <figure class="theme">
+          <div class="pair">
+            <a class="f" href="examples/travel-greeting-letterpress.html"><img src="shots/letterpress-front.jpg" width="1120" height="794" loading="eager" alt="Letterpress theme front: Greetings from Saltmarsh Bay in a fat display serif under a mustard sun"></a>
+            <a class="b" href="examples/travel-greeting-letterpress.html"><img src="shots/letterpress-back.jpg" width="1120" height="796" loading="eager" alt="Letterpress theme back: ivory paper, a navy double frame, a divider with a diamond"></a>
+          </div>
+          <figcaption><b>letterpress</b>Vintage travel print. Navy ink, a mustard sun, a fat display serif. <code>travel-greeting</code></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a class="f" href="examples/save-the-date-swiss.html"><img src="shots/swiss-front.jpg" width="1120" height="794" loading="eager" alt="Swiss theme front: a huge condensed 14 June beside a red disc on a hairline grid"></a>
+            <a class="b" href="examples/save-the-date-swiss.html"><img src="shots/swiss-back.jpg" width="1120" height="796" loading="eager" alt="Swiss theme back: sans-serif message, a red outlined stamp box, ruled address lines"></a>
+          </div>
+          <figcaption><b>swiss</b>Modernist. Flush-left condensed type, a hairline grid, one red disc. <code>save-the-date</code></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a class="f" href="examples/thank-you-botanical.html"><img src="shots/botanical-front.jpg" width="1152" height="768" loading="eager" alt="Botanical theme front: Fernbrook Candles in italic serif among soft watercolour leaves and blossom"></a>
+            <a class="b" href="examples/thank-you-botanical.html"><img src="shots/botanical-back.jpg" width="1152" height="768" loading="eager" alt="Botanical theme back: a thank-you message, a dotted stamp box and a watercolour sprig"></a>
+          </div>
+          <figcaption><b>botanical</b>Watercolour feel, made in pure CSS and SVG. Soft washes, an italic serif. <code>thank-you</code></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a class="f" href="examples/holiday-card-riso.html"><img src="shots/riso-front.jpg" width="1152" height="768" loading="eager" alt="Riso theme front: a blue headline with a pink shadow, a halftone sun and wavy lines in two inks"></a>
+            <a class="b" href="examples/holiday-card-riso.html"><img src="shots/riso-back.jpg" width="1152" height="768" loading="eager" alt="Riso theme back: blue text on speckled paper, pink and blue edge bars, a tilted stamp box"></a>
+          </div>
+          <figcaption><b>riso</b>Bold two-ink duotone. Halftone dots, slight misregistration, speckled paper. <code>holiday-card</code></figcaption>
+        </figure>
+        <figure class="theme">
+          <div class="pair">
+            <a class="f" href="examples/art-print-gallery.html"><img src="shots/gallery-front.jpg" width="1120" height="794" loading="eager" alt="Gallery theme front: a dusk painting full bleed with a white museum label bottom left"></a>
+            <a class="b" href="examples/art-print-gallery.html"><img src="shots/gallery-back.jpg" width="1120" height="796" loading="eager" alt="Gallery theme back: white wall, hairline divider, a quiet grotesque and italic serif address lines"></a>
+          </div>
+          <figcaption><b>gallery</b>Minimal. A white wall, a large quiet serif, a museum label. <code>art-print</code></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="img-title">
+    <div class="wrap">
+      <p class="eyebrow">Full-bleed pictures</p>
+      <h2 id="img-title">Bring a picture, or let the type do the work.</h2>
+      <p class="section-lede">Add <code>front.image</code> and each theme turns it into a front in its own way: a letterpress plaque, a Swiss tab, a duotone print. The picture here is an illustration made for the examples.</p>
+      <div class="three">
+        <figure><a href="examples/art-print-letterpress.html"><img src="shots/image-letterpress.jpg" width="1120" height="794" loading="eager" alt="Letterpress theme with a picture: a dusk illustration under an ivory plaque and a double frame"></a><figcaption><b>letterpress</b>ivory plaque</figcaption></figure>
+        <figure><a href="examples/art-print-swiss.html"><img src="shots/image-swiss.jpg" width="1120" height="794" loading="eager" alt="Swiss theme with a picture: a dusk illustration with a white tab and a red edge"></a><figcaption><b>swiss</b>white tab</figcaption></figure>
+        <figure><a href="examples/art-print-riso.html"><img src="shots/image-riso.jpg" width="1120" height="794" loading="eager" alt="Riso theme with a picture: the dusk illustration printed as a blue and pink duotone"></a><figcaption><b>riso</b>live duotone</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="print" class="band" aria-labelledby="print-title">
+    <div class="wrap print">
+      <div>
+        <p class="eyebrow">Made for printing</p>
+        <h2 id="print-title">From the home printer to the print shop.</h2>
+        <ul>
+          <li><b>Two sizes.</b> A6 (148 × 105 mm) and US 4×6 in. Page 1 is the front, page 2 is the back.</li>
+          <li><b>Bleed and crop marks.</b> <code>--bleed --marks</code> runs the art past the cut and draws the marks for a trimmer.</li>
+          <li><b>2-up and 4-up sheets.</b> <code>--sheet 2</code> fits A4 or Letter. <code>--sheet 4</code> fits A3 or Tabloid. The backs are mirrored so they land behind the fronts when you flip the sheet.</li>
+          <li><b>Text that fits.</b> Long messages shrink to fit their box, and the print check keeps every line inside the safe area.</li>
+        </ul>
+      </div>
+      <div class="print-art">
+        <img class="s2" src="shots/sheet-2up.jpg" width="1632" height="2112" loading="eager" alt="A 2-up A4 sheet: two copies of the riso holiday card stacked, each with crop marks at its corners">
+        <img class="bm" src="shots/bleed-marks.jpg" width="1256" height="930" loading="eager" alt="One card with a 3 mm bleed and crop marks around it">
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="eyebrow">Install</p>
+      <h2 id="install-title">Pick the way you work.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/postcard-md
+/plugin install postcard-md@postcard-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/postcard-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/postcard-md render card.json --bleed --marks</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. PDF export needs Playwright, and is optional: you can also print the HTML from any browser.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ex-title">
+    <div class="wrap">
+      <p class="eyebrow">Examples</p>
+      <h2 id="ex-title">Five cards, all fictional.</h2>
+      <ul class="examples">
+        <li><span class="t">Travel greeting</span><span class="d">A seaside postcard with a handwritten-style message.</span><a class="m" href="examples/travel-greeting-letterpress.html">letterpress · A6</a></li>
+        <li><span class="t">Small-business thank-you</span><span class="d">A candle maker thanks a first-time customer.</span><a class="m" href="examples/thank-you-botanical.html">botanical · 4×6</a></li>
+        <li><span class="t">Save the date</span><span class="d">A wedding date, a hall and an RSVP address.</span><a class="m" href="examples/save-the-date-swiss.html">swiss · A6</a></li>
+        <li><span class="t">Art print card</span><span class="d">A studio card with a full-bleed picture.</span><a class="m" href="examples/art-print-gallery.html">gallery · A6</a></li>
+        <li><span class="t">Holiday card</span><span class="d">A family note to friends, ready to address.</span><a class="m" href="examples/holiday-card-riso.html">riso · 4×6</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">postcard-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/postcard-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

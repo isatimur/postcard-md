@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/postcard-md/main/schema/postcard-md.schema.json",
+  "title": "Postcard",
+  "description": "One postcard: a front and a back, rendered to print-ready pages.",
+  "type": "object",
+  "required": ["front"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "theme": { "enum": ["letterpress", "swiss", "botanical", "riso", "gallery"], "default": "letterpress" },
+    "size": { "enum": ["a6", "us4x6"], "default": "a6", "description": "A6 is 148 x 105 mm. us4x6 is 6 x 4 in. Both are landscape." },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    },
+    "front": {
+      "type": "object",
+      "required": ["headline"],
+      "additionalProperties": false,
+      "properties": {
+        "headline": { "type": "string", "minLength": 1, "maxLength": 48, "description": "The big words, such as a place name." },
+        "greeting": { "type": "string", "maxLength": 40, "description": "A small line above the headline, such as \"Greetings from\"." },
+        "place": { "type": "string", "maxLength": 60, "description": "A small line below the headline." },
+        "image": {
+          "type": "string",
+          "maxLength": 20000000,
+          "description": "A full-bleed picture: a file path next to the JSON file, an https:// address, or a data:image URI. Leave it out for a typographic front."
+        },
+        "focus": { "type": "string", "pattern": "^\\d{1,3}% \\d{1,3}%$", "default": "50% 50%", "description": "The part of the picture to keep when it is cropped, such as \"50% 30%\"." }
+      }
+    },
+    "back": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "message": { "type": "string", "maxLength": 700, "description": "The printed message. A blank line starts a paragraph. Leave it out for ruled writing lines." },
+        "address": {
+          "type": "array",
+          "maxItems": 6,
+          "items": { "type": "string", "maxLength": 40 },
+          "description": "Address lines. Leave it out for four blank ruled lines."
+        },
+        "stamp": { "type": "string", "maxLength": 30, "default": "Place stamp here", "description": "The words inside the stamp box." },
+        "caption": { "type": "string", "maxLength": 90, "description": "A small line at the foot of the message area." }
+      }
+    }
+  }
+}

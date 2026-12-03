@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/postcard-md/main/schema/postcard-md.schema.json",
+  "theme": "botanical",
+  "size": "us4x6",
+  "front": {
+    "greeting": "With thanks from",
+    "headline": "Fernbrook Candles",
+    "place": "Made by hand"
+  },
+  "back": {
+    "message": "Thank you for your first order. Each candle is poured by hand in small batches, and yours was wrapped this morning.\n\nLet it burn for an hour the first time, so the wax melts evenly to the edge. Trim the wick before you light it again.\n\nIf anything is not right, write to us at hello@example.com and we will fix it.",
+    "stamp": "Stamp",
+    "caption": "Fernbrook Candles · example.com"
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1050" width="1480" height="1050">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1947"/>
+      <stop offset=".38" stop-color="#5b3a8c"/>
+      <stop offset=".68" stop-color="#e2677f"/>
+      <stop offset="1" stop-color="#f7bb6b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0c4" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffd58a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffd58a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1480" height="1050" fill="url(#sky)"/>
+  <g fill="#fff4d6">
+    <circle cx="180" cy="120" r="3"/><circle cx="330" cy="210" r="2"/><circle cx="470" cy="90" r="3.5"/>
+    <circle cx="620" cy="170" r="2"/><circle cx="760" cy="70" r="2.5"/><circle cx="90" cy="300" r="2"/>
+    <circle cx="540" cy="300" r="1.8"/><circle cx="900" cy="140" r="2.5"/><circle cx="1200" cy="90" r="3"/>
+    <circle cx="1330" cy="230" r="2"/><circle cx="260" cy="380" r="1.8"/>
+  </g>
+  <circle cx="1010" cy="640" r="420" fill="url(#glow)"/>
+  <circle cx="1010" cy="640" r="176" fill="#fde9ae"/>
+  <path d="M-20 700 C 120 600 260 560 380 610 C 480 650 560 700 700 650 C 820 606 900 700 1010 720 C 1100 736 1180 720 1260 690 L 1500 690 L 1500 760 L -20 760 Z" fill="#46307a" opacity=".92"/>
+  <path d="M520 760 C 640 640 760 600 900 650 C 1040 700 1160 600 1300 560 C 1380 540 1440 580 1500 610 L 1500 760 Z" fill="#2c2058"/>
+  <path d="M-20 760 L1500 760 L1500 1050 L-20 1050 Z" fill="#251a4f"/>
+  <g stroke="#fde9ae" stroke-linecap="round" opacity=".8">
+    <line x1="900" y1="790" x2="1120" y2="790" stroke-width="10"/>
+    <line x1="930" y1="830" x2="1090" y2="830" stroke-width="9"/>
+    <line x1="950" y1="868" x2="1070" y2="868" stroke-width="8"/>
+    <line x1="968" y1="904" x2="1052" y2="904" stroke-width="7"/>
+    <line x1="984" y1="938" x2="1036" y2="938" stroke-width="6"/>
+  </g>
+  <g stroke="#f08f86" stroke-linecap="round" opacity=".55">
+    <line x1="300" y1="800" x2="560" y2="800" stroke-width="6"/>
+    <line x1="1180" y1="820" x2="1400" y2="820" stroke-width="6"/>
+    <line x1="140" y1="880" x2="420" y2="880" stroke-width="5"/>
+    <line x1="1220" y1="900" x2="1440" y2="900" stroke-width="5"/>
+  </g>
+</svg>

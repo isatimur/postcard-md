@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 June</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Josefin+Sans:wght@400;600&amp;family=IM+Fell+English:ital@0;1&amp;display=swap">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#cfd3d6;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d232b}
+.hint{max-width:640px;margin:0 auto;padding:22px 20px 0;color:#39424d;text-align:center}
+.hint strong{color:#111}
+body{min-width:max-content}
+.sheets{display:flex;flex-direction:column;gap:30px;padding:28px 16px 56px}
+.pg-wrap{flex:none;margin:0 auto}
+.cap{margin-top:10px;text-align:center;color:#4a5560;font-size:13px}
+.page{position:relative;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.2);overflow:hidden}
+.marks{position:absolute;left:0;top:0;pointer-events:none}
+.slot{position:absolute}
+.face{position:absolute;left:calc(var(--b)*-1);top:calc(var(--b)*-1);width:calc(var(--w) + var(--b)*2);height:calc(var(--h) + var(--b)*2);overflow:hidden}
+.face>.art{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.f-img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.panel{position:absolute;left:var(--b);top:var(--b);right:var(--b);bottom:var(--b)}
+.fit-in{display:block}
+.f-text{position:absolute}
+.f-headline{margin:0;font-weight:normal}
+.f-headline .fit-in{overflow-wrap:normal}
+.back .panel{--pad:7mm;--side:52mm;--gut:5mm;--lh:7mm;direction:ltr}
+.b-msg{position:absolute;left:var(--pad);top:var(--pad);right:calc(var(--pad) + var(--side) + var(--gut));bottom:calc(var(--pad) + 6.5mm);overflow:hidden;overflow-wrap:break-word}
+.b-msg p+p{margin-top:.55em}
+.b-msg.blank{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - .22mm),var(--rule) calc(var(--lh) - .22mm),var(--rule) var(--lh));background-position:0 calc(var(--lh)*-1 + 1.2mm)}
+.b-div{position:absolute;top:var(--pad);bottom:var(--pad);right:calc(var(--pad) + var(--side));width:0}
+.b-side{position:absolute;top:var(--pad);right:var(--pad);bottom:var(--pad);width:calc(var(--side) - var(--gut))}
+.stamp{position:absolute;top:0;right:0;width:19mm;height:23mm;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.6mm;overflow:hidden}
+.stamp .fit-in{width:100%}
+.addr{position:absolute;left:0;right:0;bottom:0}
+.addr>*{display:block;height:var(--lh);line-height:var(--lh);border-bottom:.22mm solid var(--rule);white-space:nowrap;overflow:hidden}
+.addr .fit-in{display:inline-block;white-space:nowrap;line-height:1.25}
+.b-cap{position:absolute;left:var(--pad);right:calc(var(--pad) + var(--side) + var(--gut));bottom:var(--pad);height:4mm;line-height:4mm;white-space:nowrap;overflow:hidden}
+.b-cap .fit-in{display:inline-block;white-space:nowrap}
+.pv-grid{display:flex;flex-wrap:wrap;gap:40px 34px;justify-content:center;padding:34px 20px 56px}
+.pv{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pv-card{position:relative;zoom:.7;box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.2);overflow:hidden}
+.pv figcaption{font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d232b}
+.pv figcaption span{font-weight:400;color:#4a5560}
+@media screen and (max-width:760px){.pg-wrap{zoom:.62}.pv-card{zoom:.5}}
+
+.theme-letterpress{background:#0f2b3b;color:#f4ecd8;font-family:"IM Fell English","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Sans Hebrew","Noto Serif JP",serif}
+.theme-letterpress.front .f-text{left:12mm;right:12mm;top:11.5mm;height:50mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.theme-letterpress .f-greeting{font:600 2.9mm/1 "Josefin Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:.46em;text-indent:.46em;text-transform:uppercase;color:#f0b840;margin-bottom:2mm}
+.theme-letterpress .f-headline{width:100%;height:23mm;display:flex;align-items:center;justify-content:center;font-family:"Abril Fatface","Playfair Display",Georgia,serif;font-size:calc(var(--s,1)*22mm);line-height:1;color:#f4ecd8;text-shadow:.5mm .55mm 0 #e0644a}
+.theme-letterpress .f-headline .fit-in{text-align:center;line-height:.98}
+.theme-letterpress .f-place{margin-top:2mm;font-style:italic;font-size:4.2mm;line-height:1.1;letter-spacing:.05em;color:#f4ecd8}
+.theme-letterpress.front .f-place::before,.theme-letterpress.front .f-place::after{content:"\2726";display:inline-block;font-style:normal;font-size:.62em;color:#f0b840;vertical-align:.18em;margin:0 .9em}
+.theme-letterpress.has-image .f-text{left:15mm;right:15mm;top:auto;bottom:13mm;height:auto;padding:3.4mm 5mm 3.6mm;background:#f4ecd8;color:#0f2b3b;box-shadow:0 0 0 .3mm #f4ecd8,0 0 0 .8mm #0f2b3b,0 0 0 1.1mm #f4ecd8}
+.theme-letterpress.has-image .f-greeting{color:#a76a0c;margin-bottom:1.2mm;font-size:2.4mm}
+.theme-letterpress.has-image .f-headline{height:11mm;font-size:calc(var(--s,1)*10.5mm);color:#0f2b3b;text-shadow:none}
+.theme-letterpress.has-image .f-place{margin-top:1.2mm;color:#0f2b3b;font-size:3.6mm}
+.theme-letterpress.has-image .f-place::before,.theme-letterpress.has-image .f-place::after{content:"\2726";font-style:normal;font-size:.62em;color:#a76a0c;margin:0 .8em;vertical-align:.18em}
+.theme-letterpress.back{background:#f4ecda;color:#123142;--rule:rgba(18,49,66,.55);font-family:"IM Fell English","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Sans Hebrew","Noto Serif JP",serif}
+.theme-letterpress.back .panel{--pad:10mm;--side:50mm;--gut:5.5mm;--lh:7.2mm}
+.theme-letterpress.back .b-msg{font-size:calc(var(--s,1)*3.9mm);line-height:1.42}
+.theme-letterpress.back .b-div{border-left:.32mm solid #123142}
+.theme-letterpress.back .b-div::after{content:"";position:absolute;left:-1.5mm;top:50%;width:3mm;height:3mm;margin-top:-1.5mm;background:#f4ecda;border:.32mm solid #123142;transform:rotate(45deg)}
+.theme-letterpress.back .stamp{border:.7mm double #123142;color:#123142;font:600 calc(var(--s,1)*1.9mm)/1.35 "Josefin Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.theme-letterpress.back .addr{font-size:calc(var(--s,1)*4mm);font-style:italic;color:#123142}
+.theme-letterpress.back .addr p{font-size:4mm}
+.theme-letterpress.back .addr .fit-in{font-size:calc(var(--s,1)*4mm)}
+.theme-letterpress.back .b-cap{font:600 calc(var(--s,1)*1.85mm)/4mm "Josefin Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b04a33}
+
+@page{size:148mm 105mm;margin:0}
+@media print{html,body{margin:0;padding:0;background:#fff}.hint,.cap{display:none}.sheets{display:block;padding:0;gap:0}.pg-wrap{margin:0;overflow:hidden;break-after:page;page-break-after:always}.pg-wrap:last-child{break-after:auto;page-break-after:auto}.page{box-shadow:none}}
+</style>
+</head>
+<body>
+<p class="hint no-print"><strong>Two pages.</strong> Page 1 is the front and page 2 is the back. Set scale to 100%, margins to none, and background graphics on.</p><main class="sheets"><figure class="pg-wrap" style="width:148mm;height:105mm"><div class="page" style="width:148mm;height:105mm"><div class="slot" style="left:0mm;top:0mm;width:148mm;height:105mm"><div class="face front theme-letterpress" style="--w:148mm;--h:105mm;--b:0mm"><svg class="art" viewBox="0 0 148 105" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><filter id="gu21" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.97 0 0 0 0 0.93 0 0 0 0 0.84 1.4 0 0 0 -0.62"/></filter></defs><rect x="-12" y="-12" width="172" height="129" fill="#0f2b3b"/><path d="M74 76.65L294 76.65L291.29 111.07ZM74 76.65L283.23 144.63L270.02 176.53ZM74 76.65L251.98 205.96L229.56 232.21ZM74 76.65L203.31 254.63L173.88 272.67ZM74 76.65L141.98 285.88L108.42 293.94ZM74 76.65L74 296.65L39.58 293.94ZM74 76.65L6.02 285.88L-25.88 272.67ZM74 76.65L-55.31 254.63L-81.56 232.21ZM74 76.65L-103.98 205.96L-122.02 176.53ZM74 76.65L-135.23 144.63L-143.29 111.07ZM74 76.65L-146 76.65L-143.29 42.23ZM74 76.65L-135.23 8.67L-122.02 -23.23ZM74 76.65L-103.98 -52.66L-81.56 -78.91ZM74 76.65L-55.31 -101.33L-25.88 -119.37ZM74 76.65L6.02 -132.58L39.58 -140.64ZM74 76.65L74 -143.35L108.42 -140.64ZM74 76.65L141.98 -132.58L173.88 -119.37ZM74 76.65L203.31 -101.33L229.56 -78.91ZM74 76.65L251.98 -52.66L270.02 -23.23ZM74 76.65L283.23 8.67L291.29 42.23Z" fill="#1f6178" opacity=".42"/>
+<circle cx="74" cy="76.65" r="30" fill="none" stroke="#f0b840" stroke-width=".2" opacity=".55"/>
+<circle cx="74" cy="76.65" r="26" fill="none" stroke="#f0b840" stroke-width=".4" opacity=".8"/>
+<circle cx="74" cy="76.65" r="21" fill="#f0b840"/>
+<path d="M-12 117V77C11.84 67 29.6 71 48.84 79C66.6 86 82.88 82 97.68 75C115.44 66 133.2 69 160 79V117Z" fill="#1a5668"/><path d="M-12 117V89C14.8 81 37 86 59.2 93C81.4 100 103.6 92 125.8 87C137.64 84 148 86 160 89V117Z" fill="#0a2230"/>
+<circle cx="18" cy="22" r=".4" fill="#f4ecd8" opacity=".75"/><circle cx="31" cy="14" r=".4" fill="#f4ecd8" opacity=".75"/><circle cx="44" cy="30" r=".4" fill="#f4ecd8" opacity=".75"/><circle cx="115.44" cy="18" r=".4" fill="#f4ecd8" opacity=".75"/><circle cx="133.2" cy="30" r=".4" fill="#f4ecd8" opacity=".75"/><circle cx="97.68" cy="12" r=".4" fill="#f4ecd8" opacity=".75"/><circle cx="24" cy="40" r=".4" fill="#f4ecd8" opacity=".75"/><path d="M29.6 54.6q1.76 -1.76 3.52 0q1.76 -1.76 3.52 0" fill="none" stroke="#f4ecd8" stroke-width=".32" stroke-linecap="round"/><path d="M39.96 49.35q1.6 -1.6 3.2 0q1.6 -1.6 3.2 0" fill="none" stroke="#f4ecd8" stroke-width=".32" stroke-linecap="round"/><path d="M115.44 57.75q1.44 -1.44 2.88 0q1.44 -1.44 2.88 0" fill="none" stroke="#f4ecd8" stroke-width=".32" stroke-linecap="round"/>
+<rect x="-12" y="-12" width="172" height="129" filter="url(#gu21)" opacity="0.24"/></svg><svg class="art" viewBox="0 0 148 105" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="4.4" y="4.4" width="139.2" height="96.2" fill="none" stroke="#f4ecd8" stroke-width=".55"/><rect x="6.6" y="6.6" width="134.8" height="91.8" fill="none" stroke="#f4ecd8" stroke-width=".22"/><rect x="5.5" y="5.5" width="2.2" height="2.2" fill="#f4ecd8" transform="rotate(45 6.6 6.6)"/><rect x="140.3" y="5.5" width="2.2" height="2.2" fill="#f4ecd8" transform="rotate(45 141.4 6.6)"/><rect x="5.5" y="97.3" width="2.2" height="2.2" fill="#f4ecd8" transform="rotate(45 6.6 98.4)"/><rect x="140.3" y="97.3" width="2.2" height="2.2" fill="#f4ecd8" transform="rotate(45 141.4 98.4)"/></svg><div class="panel"><div class="f-text"><p class="f-greeting" dir="auto">Save the date</p><h1 class="f-headline" data-fit data-min=".4"><span class="fit-in" dir="auto">14 June</span></h1><p class="f-place" dir="auto">Harbour Hall · Saltmarsh Bay</p></div></div></div></div></div><figcaption class="cap">Page 1: front · A6, 148 × 105 mm</figcaption></figure><figure class="pg-wrap" style="width:148mm;height:105mm"><div class="page" style="width:148mm;height:105mm"><div class="slot" style="left:0mm;top:0mm;width:148mm;height:105mm"><div class="face back theme-letterpress" style="--w:148mm;--h:105mm;--b:0mm"><svg class="art" viewBox="0 0 148 105" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><filter id="gbu22" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.25 1.2 0 0 0 -0.55"/></filter></defs><rect x="-12" y="-12" width="172" height="129" fill="#f4ecda"/><rect x="-12" y="-12" width="172" height="129" filter="url(#gbu22)" opacity="0.16"/><rect x="4.4" y="4.4" width="139.2" height="96.2" fill="none" stroke="#123142" stroke-width=".55"/><rect x="6.6" y="6.6" width="134.8" height="91.8" fill="none" stroke="#123142" stroke-width=".22"/><rect x="5.5" y="5.5" width="2.2" height="2.2" fill="#123142" transform="rotate(45 6.6 6.6)"/><rect x="140.3" y="5.5" width="2.2" height="2.2" fill="#123142" transform="rotate(45 141.4 6.6)"/><rect x="5.5" y="97.3" width="2.2" height="2.2" fill="#123142" transform="rotate(45 6.6 98.4)"/><rect x="140.3" y="97.3" width="2.2" height="2.2" fill="#123142" transform="rotate(45 141.4 98.4)"/></svg><div class="panel"><div class="b-msg" data-fit data-min=".6"><div class="fit-in"><p dir="auto">Tomas and Ines are getting married.</p><p dir="auto">Join us on Saturday 14 June from 3 pm at Harbour Hall. A full invitation follows in the spring.</p><p dir="auto">To tell us you are coming, or to ask a question, write to rsvp@example.com.</p></div></div><div class="b-div"></div><div class="b-side"><div class="stamp" data-fit data-min=".6"><div class="fit-in" dir="auto">Place stamp here</div></div><div class="addr"><p dir="auto" data-fit data-min=".7"><span class="fit-in">Guest name</span></p><p dir="auto" data-fit data-min=".7"><span class="fit-in">Street and number</span></p><p dir="auto" data-fit data-min=".7"><span class="fit-in">Town</span></p><p dir="auto" data-fit data-min=".7"><span class="fit-in">Postcode</span></p></div></div><div class="b-cap" data-fit data-min=".6"><span class="fit-in" dir="auto">T + I · 14.06 · rsvp@example.com</span></div></div></div></div></div><figcaption class="cap">Page 2: back</figcaption></figure></main>
+<script>(function(){function over(b,i){return i.offsetHeight>b.clientHeight+1||i.scrollWidth>b.clientWidth+1;}
+function fit(){var bad=0;document.querySelectorAll('[data-fit=""]').forEach(function(b){var i=b.firstElementChild;if(!i)return;var min=parseFloat(b.getAttribute('data-min')||'.6');var s=1;b.style.setProperty('--s','1');while(s>min&&over(b,i)){s=Math.round((s-0.03)*100)/100;b.style.setProperty('--s',String(s));}b.setAttribute('data-scale',String(s));if(over(b,i))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

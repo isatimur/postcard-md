@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/postcard-md/main/schema/postcard-md.schema.json",
+  "theme": "riso",
+  "size": "us4x6",
+  "front": {
+    "greeting": "Season's greetings",
+    "headline": "Warm wishes",
+    "place": "From the Okonkwo-Reyes house"
+  },
+  "back": {
+    "message": "Dear friends,\n\nThe year went fast and the kitchen was never quiet. We wish you a slow week, a full table and one very long walk.\n\nSee you in the new year.\n\nAda, Luis and Pim",
+    "address": ["The Hartley family", "9 Cobble Row", "Marlow Green"],
+    "caption": "Happy new year · 2027"
+  }
+}

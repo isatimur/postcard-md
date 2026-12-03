@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/postcard-md/main/schema/postcard-md.schema.json",
+  "theme": "swiss",
+  "size": "a6",
+  "front": {
+    "greeting": "Save the date",
+    "headline": "14 June",
+    "place": "Harbour Hall · Saltmarsh Bay"
+  },
+  "back": {
+    "message": "Tomas and Ines are getting married.\n\nJoin us on Saturday 14 June from 3 pm at Harbour Hall. A full invitation follows in the spring.\n\nTo tell us you are coming, or to ask a question, write to rsvp@example.com.",
+    "address": ["Guest name", "Street and number", "Town", "Postcode"],
+    "caption": "T + I · 14.06 · rsvp@example.com"
+  }
+}

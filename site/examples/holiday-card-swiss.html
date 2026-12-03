@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm wishes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#cfd3d6;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d232b}
+.hint{max-width:640px;margin:0 auto;padding:22px 20px 0;color:#39424d;text-align:center}
+.hint strong{color:#111}
+body{min-width:max-content}
+.sheets{display:flex;flex-direction:column;gap:30px;padding:28px 16px 56px}
+.pg-wrap{flex:none;margin:0 auto}
+.cap{margin-top:10px;text-align:center;color:#4a5560;font-size:13px}
+.page{position:relative;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.2);overflow:hidden}
+.marks{position:absolute;left:0;top:0;pointer-events:none}
+.slot{position:absolute}
+.face{position:absolute;left:calc(var(--b)*-1);top:calc(var(--b)*-1);width:calc(var(--w) + var(--b)*2);height:calc(var(--h) + var(--b)*2);overflow:hidden}
+.face>.art{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.f-img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.panel{position:absolute;left:var(--b);top:var(--b);right:var(--b);bottom:var(--b)}
+.fit-in{display:block}
+.f-text{position:absolute}
+.f-headline{margin:0;font-weight:normal}
+.f-headline .fit-in{overflow-wrap:normal}
+.back .panel{--pad:7mm;--side:52mm;--gut:5mm;--lh:7mm;direction:ltr}
+.b-msg{position:absolute;left:var(--pad);top:var(--pad);right:calc(var(--pad) + var(--side) + var(--gut));bottom:calc(var(--pad) + 6.5mm);overflow:hidden;overflow-wrap:break-word}
+.b-msg p+p{margin-top:.55em}
+.b-msg.blank{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - .22mm),var(--rule) calc(var(--lh) - .22mm),var(--rule) var(--lh));background-position:0 calc(var(--lh)*-1 + 1.2mm)}
+.b-div{position:absolute;top:var(--pad);bottom:var(--pad);right:calc(var(--pad) + var(--side));width:0}
+.b-side{position:absolute;top:var(--pad);right:var(--pad);bottom:var(--pad);width:calc(var(--side) - var(--gut))}
+.stamp{position:absolute;top:0;right:0;width:19mm;height:23mm;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.6mm;overflow:hidden}
+.stamp .fit-in{width:100%}
+.addr{position:absolute;left:0;right:0;bottom:0}
+.addr>*{display:block;height:var(--lh);line-height:var(--lh);border-bottom:.22mm solid var(--rule);white-space:nowrap;overflow:hidden}
+.addr .fit-in{display:inline-block;white-space:nowrap;line-height:1.25}
+.b-cap{position:absolute;left:var(--pad);right:calc(var(--pad) + var(--side) + var(--gut));bottom:var(--pad);height:4mm;line-height:4mm;white-space:nowrap;overflow:hidden}
+.b-cap .fit-in{display:inline-block;white-space:nowrap}
+.pv-grid{display:flex;flex-wrap:wrap;gap:40px 34px;justify-content:center;padding:34px 20px 56px}
+.pv{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pv-card{position:relative;zoom:.7;box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.2);overflow:hidden}
+.pv figcaption{font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d232b}
+.pv figcaption span{font-weight:400;color:#4a5560}
+@media screen and (max-width:760px){.pg-wrap{zoom:.62}.pv-card{zoom:.5}}
+
+.theme-swiss{background:#f4f3ee;color:#111111;font-family:"IBM Plex Sans","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif}
+.theme-swiss.front .f-text{left:8mm;right:8mm;top:13.6mm;bottom:8mm;display:flex;flex-direction:column}
+.theme-swiss .f-greeting{font:500 2.7mm/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#111111}
+.theme-swiss .f-headline{margin-top:auto;width:100%;height:36mm;display:flex;align-items:flex-end;font-family:"Archivo","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-stretch:72%;font-weight:800;font-size:calc(var(--s,1)*21mm);line-height:.88;letter-spacing:-.025em;color:#111111}
+.theme-swiss .f-headline .fit-in{text-align:start}
+.theme-swiss .f-place{margin-top:3.2mm;padding-top:1.8mm;border-top:.35mm solid #111111;font:500 2.7mm/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+.theme-swiss.has-image .f-text{left:0;right:auto;top:auto;bottom:0;width:80mm;height:auto;padding:4.2mm 6mm 4.6mm 8mm;background:#f4f3ee;border-top:1.3mm solid #e63a1f;box-shadow:-6mm 0 0 0 #f4f3ee,0 6mm 0 0 #f4f3ee,-6mm 6mm 0 0 #f4f3ee}
+.theme-swiss.has-image .f-headline{height:13mm;margin-top:1.6mm;font-size:calc(var(--s,1)*10.5mm)}
+.theme-swiss.has-image .f-place{margin-top:2.2mm;padding-top:1.4mm;font-size:2.4mm}
+.theme-swiss.back{background:#f8f7f3;color:#111111;--rule:#111111;font-family:"IBM Plex Sans","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif}
+.theme-swiss.back .panel{--pad:8mm;--side:50mm;--gut:5.5mm;--lh:7mm}
+.theme-swiss.back .b-msg{top:11mm;font-size:calc(var(--s,1)*3.4mm);line-height:1.5}
+.theme-swiss.back .b-div{top:11mm;border-left:.35mm solid #111111}
+.theme-swiss.back .b-side{top:11mm}
+.theme-swiss.back .stamp{border:.35mm solid #e63a1f;color:#e63a1f;font:500 calc(var(--s,1)*1.8mm)/1.35 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.theme-swiss.back .addr p{font-size:calc(var(--s,1)*3.5mm);font-weight:500}
+.theme-swiss.back .b-cap{font:500 calc(var(--s,1)*1.9mm)/4mm "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase}
+.theme-swiss.back .b-cap .fit-in::before{content:"";display:inline-block;width:1.1mm;height:1.1mm;background:#e63a1f;margin-inline-end:1.6mm;vertical-align:.1mm}
+
+@page{size:152.4mm 101.6mm;margin:0}
+@media print{html,body{margin:0;padding:0;background:#fff}.hint,.cap{display:none}.sheets{display:block;padding:0;gap:0}.pg-wrap{margin:0;overflow:hidden;break-after:page;page-break-after:always}.pg-wrap:last-child{break-after:auto;page-break-after:auto}.page{box-shadow:none}}
+</style>
+</head>
+<body>
+<p class="hint no-print"><strong>Two pages.</strong> Page 1 is the front and page 2 is the back. Set scale to 100%, margins to none, and background graphics on.</p><main class="sheets"><figure class="pg-wrap" style="width:152.4mm;height:101.6mm"><div class="page" style="width:152.4mm;height:101.6mm"><div class="slot" style="left:0mm;top:0mm;width:152.4mm;height:101.6mm"><div class="face front theme-swiss" style="--w:152.4mm;--h:101.6mm;--b:0mm"><svg class="art" viewBox="0 0 152.4 101.6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="-12" y="-12" width="176.4" height="125.6" fill="#f4f3ee"/><g stroke="#111111" stroke-width=".12" opacity=".22"><line x1="8" y1="9" x2="8" y2="92.6"/><line x1="30.73" y1="9" x2="30.73" y2="92.6"/><line x1="53.47" y1="9" x2="53.47" y2="92.6"/><line x1="76.2" y1="9" x2="76.2" y2="92.6"/><line x1="98.93" y1="9" x2="98.93" y2="92.6"/><line x1="121.67" y1="9" x2="121.67" y2="92.6"/><line x1="144.4" y1="9" x2="144.4" y2="92.6"/></g>
+<circle cx="113.54" cy="38.61" r="27.94" fill="#e63a1f"/>
+<rect x="8" y="9" width="136.4" height="1.1" fill="#111111"/>
+<rect x="138.4" y="86.6" width="6" height="6" fill="#111111"/></svg><div class="panel"><div class="f-text"><p class="f-greeting" dir="auto">Season&#39;s greetings</p><h1 class="f-headline" data-fit data-min=".4"><span class="fit-in" dir="auto">Warm wishes</span></h1><p class="f-place" dir="auto">From the Okonkwo-Reyes house</p></div></div></div></div></div><figcaption class="cap">Page 1: front · US 4×6 in, 6 × 4 in</figcaption></figure><figure class="pg-wrap" style="width:152.4mm;height:101.6mm"><div class="page" style="width:152.4mm;height:101.6mm"><div class="slot" style="left:0mm;top:0mm;width:152.4mm;height:101.6mm"><div class="face back theme-swiss" style="--w:152.4mm;--h:101.6mm;--b:0mm"><svg class="art" viewBox="0 0 152.4 101.6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="-12" y="-12" width="176.4" height="125.6" fill="#f8f7f3"/><rect x="-12" y="-12" width="176.4" height="14.4" fill="#e63a1f"/></svg><div class="panel"><div class="b-msg" data-fit data-min=".6"><div class="fit-in"><p dir="auto">Dear friends,</p><p dir="auto">The year went fast and the kitchen was never quiet. We wish you a slow week, a full table and one very long walk.</p><p dir="auto">See you in the new year.</p><p dir="auto">Ada, Luis and Pim</p></div></div><div class="b-div"></div><div class="b-side"><div class="stamp" data-fit data-min=".6"><div class="fit-in" dir="auto">Place stamp here</div></div><div class="addr"><p dir="auto" data-fit data-min=".7"><span class="fit-in">The Hartley family</span></p><p dir="auto" data-fit data-min=".7"><span class="fit-in">9 Cobble Row</span></p><p dir="auto" data-fit data-min=".7"><span class="fit-in">Marlow Green</span></p><i></i></div></div><div class="b-cap" data-fit data-min=".6"><span class="fit-in" dir="auto">Happy new year · 2027</span></div></div></div></div></div><figcaption class="cap">Page 2: back</figcaption></figure></main>
+<script>(function(){function over(b,i){return i.offsetHeight>b.clientHeight+1||i.scrollWidth>b.clientWidth+1;}
+function fit(){var bad=0;document.querySelectorAll('[data-fit=""]').forEach(function(b){var i=b.firstElementChild;if(!i)return;var min=parseFloat(b.getAttribute('data-min')||'.6');var s=1;b.style.setProperty('--s','1');while(s>min&&over(b,i)){s=Math.round((s-0.03)*100)/100;b.style.setProperty('--s',String(s));}b.setAttribute('data-scale',String(s));if(over(b,i))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

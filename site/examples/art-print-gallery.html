@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dusk, Study No. 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Schibsted+Grotesk:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#cfd3d6;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d232b}
+.hint{max-width:640px;margin:0 auto;padding:22px 20px 0;color:#39424d;text-align:center}
+.hint strong{color:#111}
+body{min-width:max-content}
+.sheets{display:flex;flex-direction:column;gap:30px;padding:28px 16px 56px}
+.pg-wrap{flex:none;margin:0 auto}
+.cap{margin-top:10px;text-align:center;color:#4a5560;font-size:13px}
+.page{position:relative;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.2);overflow:hidden}
+.marks{position:absolute;left:0;top:0;pointer-events:none}
+.slot{position:absolute}
+.face{position:absolute;left:calc(var(--b)*-1);top:calc(var(--b)*-1);width:calc(var(--w) + var(--b)*2);height:calc(var(--h) + var(--b)*2);overflow:hidden}
+.face>.art{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.f-img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.panel{position:absolute;left:var(--b);top:var(--b);right:var(--b);bottom:var(--b)}
+.fit-in{display:block}
+.f-text{position:absolute}
+.f-headline{margin:0;font-weight:normal}
+.f-headline .fit-in{overflow-wrap:normal}
+.back .panel{--pad:7mm;--side:52mm;--gut:5mm;--lh:7mm;direction:ltr}
+.b-msg{position:absolute;left:var(--pad);top:var(--pad);right:calc(var(--pad) + var(--side) + var(--gut));bottom:calc(var(--pad) + 6.5mm);overflow:hidden;overflow-wrap:break-word}
+.b-msg p+p{margin-top:.55em}
+.b-msg.blank{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - .22mm),var(--rule) calc(var(--lh) - .22mm),var(--rule) var(--lh));background-position:0 calc(var(--lh)*-1 + 1.2mm)}
+.b-div{position:absolute;top:var(--pad);bottom:var(--pad);right:calc(var(--pad) + var(--side));width:0}
+.b-side{position:absolute;top:var(--pad);right:var(--pad);bottom:var(--pad);width:calc(var(--side) - var(--gut))}
+.stamp{position:absolute;top:0;right:0;width:19mm;height:23mm;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.6mm;overflow:hidden}
+.stamp .fit-in{width:100%}
+.addr{position:absolute;left:0;right:0;bottom:0}
+.addr>*{display:block;height:var(--lh);line-height:var(--lh);border-bottom:.22mm solid var(--rule);white-space:nowrap;overflow:hidden}
+.addr .fit-in{display:inline-block;white-space:nowrap;line-height:1.25}
+.b-cap{position:absolute;left:var(--pad);right:calc(var(--pad) + var(--side) + var(--gut));bottom:var(--pad);height:4mm;line-height:4mm;white-space:nowrap;overflow:hidden}
+.b-cap .fit-in{display:inline-block;white-space:nowrap}
+.pv-grid{display:flex;flex-wrap:wrap;gap:40px 34px;justify-content:center;padding:34px 20px 56px}
+.pv{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pv-card{position:relative;zoom:.7;box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.2);overflow:hidden}
+.pv figcaption{font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d232b}
+.pv figcaption span{font-weight:400;color:#4a5560}
+@media screen and (max-width:760px){.pg-wrap{zoom:.62}.pv-card{zoom:.5}}
+
+.theme-gallery{background:#fcfcfa;color:#161616;font-family:"Schibsted Grotesk","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif}
+.theme-gallery.front .f-text{left:12mm;right:12mm;top:12mm;bottom:12mm;display:flex;flex-direction:column}
+.theme-gallery .f-greeting{font:400 2.4mm/1.4 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8a85}
+.theme-gallery .f-headline{margin-top:auto;width:84%;height:42mm;display:flex;align-items:flex-end;font-family:"Instrument Serif","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;font-size:calc(var(--s,1)*20mm);line-height:.98;letter-spacing:-.01em;color:#161616}
+.theme-gallery .f-headline .fit-in{text-align:start}
+.theme-gallery .f-place{margin-top:4mm;font:400 2.4mm/1.4 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#161616}
+.theme-gallery.has-image .f-text{left:9mm;right:auto;top:auto;bottom:9mm;width:62mm;height:auto;padding:4.2mm 4.6mm 4.4mm;background:#fcfcfa;color:#161616}
+.theme-gallery.has-image .f-headline{width:100%;height:auto;margin-top:2mm;font-size:calc(var(--s,1)*7.6mm);line-height:1.02}
+.theme-gallery.has-image .f-place{margin-top:2.6mm;font-size:2mm;color:#8a8a85}
+.theme-gallery.back{background:#fcfcfa;color:#161616;--rule:#c9c9c3;font-family:"Schibsted Grotesk","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif}
+.theme-gallery.back .panel{--pad:10mm;--side:50mm;--gut:6mm;--lh:7.4mm}
+.theme-gallery.back .b-msg{font-size:calc(var(--s,1)*3.35mm);line-height:1.55;font-weight:400}
+.theme-gallery.back .b-div{border-left:.18mm solid #161616}
+.theme-gallery.back .stamp{border:.22mm solid #161616;color:#8a8a85;font:400 calc(var(--s,1)*1.8mm)/1.45 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.theme-gallery.back .addr p{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-size:calc(var(--s,1)*4.6mm);font-style:italic}
+.theme-gallery.back .b-cap{font:400 calc(var(--s,1)*1.8mm)/4mm "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a8a85}
+
+@page{size:148mm 105mm;margin:0}
+@media print{html,body{margin:0;padding:0;background:#fff}.hint,.cap{display:none}.sheets{display:block;padding:0;gap:0}.pg-wrap{margin:0;overflow:hidden;break-after:page;page-break-after:always}.pg-wrap:last-child{break-after:auto;page-break-after:auto}.page{box-shadow:none}}
+</style>
+</head>
+<body>
+<p class="hint no-print"><strong>Two pages.</strong> Page 1 is the front and page 2 is the back. Set scale to 100%, margins to none, and background graphics on.</p><main class="sheets"><figure class="pg-wrap" style="width:148mm;height:105mm"><div class="page" style="width:148mm;height:105mm"><div class="slot" style="left:0mm;top:0mm;width:148mm;height:105mm"><div class="face front theme-gallery has-image" style="--w:148mm;--h:105mm;--b:0mm"><img class="f-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDgwIDEwNTAiIHdpZHRoPSIxNDgwIiBoZWlnaHQ9IjEwNTAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWIxOTQ3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjNWIzYThjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjY4IiBzdG9wLWNvbG9yPSIjZTI2NzdmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3YmI2YiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii41IiBjeT0iLjUiIHI9Ii41Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMGM0IiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2ZmZDU4YSIgc3RvcC1vcGFjaXR5PSIuMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZkNThhIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxNDgwIiBoZWlnaHQ9IjEwNTAiIGZpbGw9InVybCgjc2t5KSIvPgogIDxnIGZpbGw9IiNmZmY0ZDYiPgogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMTIwIiByPSIzIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjEwIiByPSIyIi8+PGNpcmNsZSBjeD0iNDcwIiBjeT0iOTAiIHI9IjMuNSIvPgogICAgPGNpcmNsZSBjeD0iNjIwIiBjeT0iMTcwIiByPSIyIi8+PGNpcmNsZSBjeD0iNzYwIiBjeT0iNzAiIHI9IjIuNSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzAwIiByPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSI1NDAiIGN5PSIzMDAiIHI9IjEuOCIvPjxjaXJjbGUgY3g9IjkwMCIgY3k9IjE0MCIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTIwMCIgY3k9IjkwIiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIxMzMwIiBjeT0iMjMwIiByPSIyIi8+PGNpcmNsZSBjeD0iMjYwIiBjeT0iMzgwIiByPSIxLjgiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMTAxMCIgY3k9IjY0MCIgcj0iNDIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGNpcmNsZSBjeD0iMTAxMCIgY3k9IjY0MCIgcj0iMTc2IiBmaWxsPSIjZmRlOWFlIi8+CiAgPHBhdGggZD0iTS0yMCA3MDAgQyAxMjAgNjAwIDI2MCA1NjAgMzgwIDYxMCBDIDQ4MCA2NTAgNTYwIDcwMCA3MDAgNjUwIEMgODIwIDYwNiA5MDAgNzAwIDEwMTAgNzIwIEMgMTEwMCA3MzYgMTE4MCA3MjAgMTI2MCA2OTAgTCAxNTAwIDY5MCBMIDE1MDAgNzYwIEwgLTIwIDc2MCBaIiBmaWxsPSIjNDYzMDdhIiBvcGFjaXR5PSIuOTIiLz4KICA8cGF0aCBkPSJNNTIwIDc2MCBDIDY0MCA2NDAgNzYwIDYwMCA5MDAgNjUwIEMgMTA0MCA3MDAgMTE2MCA2MDAgMTMwMCA1NjAgQyAxMzgwIDU0MCAxNDQwIDU4MCAxNTAwIDYxMCBMIDE1MDAgNzYwIFoiIGZpbGw9IiMyYzIwNTgiLz4KICA8cGF0aCBkPSJNLTIwIDc2MCBMMTUwMCA3NjAgTDE1MDAgMTA1MCBMLTIwIDEwNTAgWiIgZmlsbD0iIzI1MWE0ZiIvPgogIDxnIHN0cm9rZT0iI2ZkZTlhZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCI+CiAgICA8bGluZSB4MT0iOTAwIiB5MT0iNzkwIiB4Mj0iMTEyMCIgeTI9Ijc5MCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgPGxpbmUgeDE9IjkzMCIgeTE9IjgzMCIgeDI9IjEwOTAiIHkyPSI4MzAiIHN0cm9rZS13aWR0aD0iOSIvPgogICAgPGxpbmUgeDE9Ijk1MCIgeTE9Ijg2OCIgeDI9IjEwNzAiIHkyPSI4NjgiIHN0cm9rZS13aWR0aD0iOCIvPgogICAgPGxpbmUgeDE9Ijk2OCIgeTE9IjkwNCIgeDI9IjEwNTIiIHkyPSI5MDQiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPGxpbmUgeDE9Ijk4NCIgeTE9IjkzOCIgeDI9IjEwMzYiIHkyPSI5MzgiIHN0cm9rZS13aWR0aD0iNiIvPgogIDwvZz4KICA8ZyBzdHJva2U9IiNmMDhmODYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjU1Ij4KICAgIDxsaW5lIHgxPSIzMDAiIHkxPSI4MDAiIHgyPSI1NjAiIHkyPSI4MDAiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPGxpbmUgeDE9IjExODAiIHkxPSI4MjAiIHgyPSIxNDAwIiB5Mj0iODIwIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgIDxsaW5lIHgxPSIxNDAiIHkxPSI4ODAiIHgyPSI0MjAiIHkyPSI4ODAiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPGxpbmUgeDE9IjEyMjAiIHkxPSI5MDAiIHgyPSIxNDQwIiB5Mj0iOTAwIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="" style="object-position:50% 50%"><div class="panel"><div class="f-text"><p class="f-greeting" dir="auto">New print</p><h1 class="f-headline" data-fit data-min=".4"><span class="fit-in" dir="auto">Dusk, Study No. 4</span></h1><p class="f-place" dir="auto">Giclée on cotton rag · 2026</p></div></div></div></div></div><figcaption class="cap">Page 1: front · A6, 148 × 105 mm</figcaption></figure><figure class="pg-wrap" style="width:148mm;height:105mm"><div class="page" style="width:148mm;height:105mm"><div class="slot" style="left:0mm;top:0mm;width:148mm;height:105mm"><div class="face back theme-gallery" style="--w:148mm;--h:105mm;--b:0mm"><svg class="art" viewBox="0 0 148 105" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="-12" y="-12" width="172" height="129" fill="#fcfcfa"/></svg><div class="panel"><div class="b-msg" data-fit data-min=".6"><div class="fit-in"><p dir="auto">A small study of the last hour of light. The full print is 50 × 70 cm on cotton rag paper, signed and numbered.</p><p dir="auto">The studio is open on Saturdays, 11:00 to 17:00. Come and see it on the wall.</p></div></div><div class="b-div"></div><div class="b-side"><div class="stamp" data-fit data-min=".6"><div class="fit-in" dir="auto">Place stamp here</div></div><div class="addr"><p dir="auto" data-fit data-min=".7"><span class="fit-in">Visitor name</span></p><p dir="auto" data-fit data-min=".7"><span class="fit-in">Street and number</span></p><p dir="auto" data-fit data-min=".7"><span class="fit-in">Town</span></p><i></i></div></div><div class="b-cap" data-fit data-min=".6"><span class="fit-in" dir="auto">Lena Okafor · Studio 3 · example.com/studio</span></div></div></div></div></div><figcaption class="cap">Page 2: back</figcaption></figure></main>
+<script>(function(){function over(b,i){return i.offsetHeight>b.clientHeight+1||i.scrollWidth>b.clientWidth+1;}
+function fit(){var bad=0;document.querySelectorAll('[data-fit=""]').forEach(function(b){var i=b.firstElementChild;if(!i)return;var min=parseFloat(b.getAttribute('data-min')||'.6');var s=1;b.style.setProperty('--s','1');while(s>min&&over(b,i)){s=Math.round((s-0.03)*100)/100;b.style.setProperty('--s',String(s));}b.setAttribute('data-scale',String(s));if(over(b,i))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/postcard-md/main/schema/postcard-md.schema.json",
+  "theme": "gallery",
+  "size": "a6",
+  "front": {
+    "greeting": "New print",
+    "headline": "Dusk, Study No. 4",
+    "place": "Giclée on cotton rag · 2026",
+    "image": "art/dusk-study.svg",
+    "focus": "50% 50%"
+  },
+  "back": {
+    "message": "A small study of the last hour of light. The full print is 50 × 70 cm on cotton rag paper, signed and numbered.\n\nThe studio is open on Saturdays, 11:00 to 17:00. Come and see it on the wall.",
+    "address": ["Visitor name", "Street and number", "Town"],
+    "stamp": "Place stamp here",
+    "caption": "Lena Okafor · Studio 3 · example.com/studio"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/postcard-md/main/schema/postcard-md.schema.json",
+  "theme": "letterpress",
+  "size": "a6",
+  "front": {
+    "greeting": "Greetings from",
+    "headline": "Saltmarsh Bay",
+    "place": "The Quiet Coast"
+  },
+  "back": {
+    "message": "Dear Ada,\n\nThe tide goes out for a mile here and the gulls walk on the sand like they own it. We ate chips on the sea wall and lost the map by noon.\n\nWish you were here. Save me the window seat on the way home.\n\nLove, Jo",
+    "address": ["Ms Ada Wren", "14 Larkspur Lane", "Hobbs End", "AB1 2CD"],
+    "caption": "Saltmarsh Bay · printed in a small run"
+  }
+}

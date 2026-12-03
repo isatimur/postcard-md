@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "postcard-md",
+  "displayName": "Postcard",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into print-ready postcards, front and back. Five themes, bleed, crop marks and sheets. Install: /plugin marketplace add isatimur/postcard-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/postcard-md/",
+  "repository": "https://github.com/isatimur/postcard-md",
+  "license": "MIT",
+  "keywords": ["postcard", "print", "pdf", "stationery", "agent-skill", "claude-code", "claude-skill"]
+}
